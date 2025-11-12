@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marian Pipes and Fittings - Quality Hardware Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Core Layout */
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f3f4f6; /* Tailwind bg-gray-100 */
+        }
+
+        /* Hero Marquee */
+        .hero-marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            box-sizing: border-box;
+            background: linear-gradient(90deg, #1e40af, #3b82f6); /* Tailwind blue gradient */
+            color: white;
+            padding: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .hero-marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-size: 1.75rem;
+            font-weight: bold;
+            will-change: transform;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Hero Bouncing Marquee */
+        .hero-bouncing-marquee {
+            text-align: center;
+            padding: 1.5rem 0;
+            background: linear-gradient(90deg, #800000, #b91c1c); /* Tailwind red gradient */
+            color: white;
+        }
+        .hero-bouncing-marquee-content {
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: bounce 1.5s ease-in-out infinite;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Header Marquee */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            box-sizing: border-box;
+            background: #1e40af; /* Tailwind bg-blue-600 */
+            color: white;
+            padding: 1rem;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+            font-size: 1.25rem;
+            font-weight: bold;
+            will-change: transform;
+        }
+
+        /* Hero Carousel */
+        .carousel {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .carousel-item {
+            display: none;
+            opacity: 0;
+            min-height: 600px;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.7s ease-in-out;
+        }
+        .carousel-item.active {
+            display: block;
+            opacity: 1;
+        }
+        .carousel-item .content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+            padding: 3rem;
+            animation: fadeIn 1s ease-in;
+        }
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
+            z-index: 2;
+        }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .carousel-indicator.active {
+            background: white;
+        }
+        .carousel-btn {
+            transition: transform 0.2s, background 0.3s;
+        }
+        .carousel-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.4) !important;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bouncing Marquee (Other Section) */
+        .bouncing-marquee {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #1e40af;
+            color: white;
+        }
+        .bouncing-marquee-content {
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        /* Sliding Gallery */
+        .sliding-gallery {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .sliding-gallery-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        .sliding-gallery-item {
+            min-width: 100%;
+            position: relative;
+        }
+        .sliding-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .sliding-gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px;
+        }
+        .sliding-gallery-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 50%;
+            transition: background0.3s;
+        }
+        .sliding-gallery-controls:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .sliding-prev { left: 20px; }
+        .sliding-next { right: 20px; }
+        .sliding-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        .sliding-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        .sliding-indicator.active {
+            background: white;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: #25D366;
+            border-radius: 50%;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Footer Styling */
+        footer {
+            background: linear-gradient(90deg, #6B46C1, #1E40AF); /* Purple to blue gradient */
+        }
+        footer a:hover {
+            color: #D6BCFA; /* Light purple for hover effects */
+        }
+
+        /* Logo */
+        .site-logo {
+            max-height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+        @media (max-width: 640px) {
+            .site-logo {
+                max-height: 36px;
+            }
+            .carousel-item .content h2 {
+                font-size: 2rem;
+            }
+            .carousel-item .content p {
+                font-size: 1rem;
+            }
+            .hero-marquee-content {
+                font-size: 1.25rem;
+            }
+            .hero-bouncing-marquee-content {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/+254718868895?text=Welcome%20to%20Marian%20Pipes%20and%20Fittings" class="floating-whatsapp">
+        <i class="fa-brands fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="bg-[#800000] text-white fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="images/logo.jpg" alt="Marian Pipes and Fittings Logo" class="site-logo mr-4">
+                <h1 class="text-2xl font-bold">Marian Pipes and Fittings</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-yellow-300">Home</a>
+                <a href="#about" class="hover:text-yellow-300">About</a>
+                <a href="#products" class="hover:text-yellow-300">Products</a>
+                <a href="#gallery" class="hover:text-yellow-300">Gallery</a>
+                <a href="#contact" class="hover:text-yellow-300">Contact</a>
+            </nav>
+            <button class="md:hidden" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden bg-[#800000]">
+            <a href="#home" class="block px-4 py-2 hover:text-yellow-300">Home</a>
+            <a href="#about" class="block px-4 py-2 hover:text-yellow-300">About</a>
+            <a href="#products" class="block px-4 py-2 hover:text-yellow-300">Products</a>
+            <a href="#gallery" class="block px-4 py-2 hover:text-yellow-300">Gallery</a>
+            <a href="#contact" class="block px-4 py-2 hover:text-yellow-300">Contact</a>
+        </div>
+        <section class="marquee">
+            <div class="marquee-content">
+                🔧 Quality Hardware Products | Pipes, Fittings & More | Visit Us at Sosiani Bridge, Eldoret | Call: +254 718 868895 🔧
+            </div>
+        </section>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-12">
+        <div class="hero-marquee">
+            <div class="hero-marquee-content">
+                Welcome to Marian Pipes and Fittings, We Are Here for You, Quality Products
+            </div>
+        </div>
+        <div class="carousel">
+            <div class="carousel-item active" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/Galvanized Steel Pipes.jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Welcome to Marian Pipes and Fittings</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Your Trusted Hardware Partner Since 2025</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#products" class="bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 carousel-btn">Shop Now</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/Drainage (2).jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Top-Quality Hardware</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Visit Us at Sosiani Bridge, Eldoret</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#products" class="bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 carousel-btn">Shop Now</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/cement.jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Construction Materials</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Pipes, Cement & More</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#gallery" class="bg-red-600 text-white px-8 py-4 rounded-full hover:bg-red-700 carousel-btn">View Gallery</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/cement1.jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Construction Materials</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Pipes, Cement & More</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#gallery" class="bg-red-600 text-white px-8 py-4 rounded-full hover:bg-red-700 carousel-btn">View Gallery</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/cement2.jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Construction Materials</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Pipes, Cement & More</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#gallery" class="bg-red-600 text-white px-8 py-4 rounded-full hover:bg-red-700 carousel-btn">View Gallery</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/PVC Pipes.jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Welcome to Marian Pipes and Fittings</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Your Trusted Hardware Partner Since 2025</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#products" class="bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 carousel-btn">Shop Now</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/PPR Pipes.jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Welcome to Marian Pipes and Fittings</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Your Trusted Hardware Partner Since 2025</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#products" class="bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 carousel-btn">Shop Now</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/power sockets.jpg') center/cover;">
+                <div class="content container mx-auto px-4">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-4">Welcome to Marian Pipes and Fittings</h2>
+                    <p class="text-2xl md:text-3xl mb-6">Your Trusted Hardware Partner Since 2025</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#products" class="bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 carousel-btn">Shop Now</a>
+                        <a href="https://maps.google.com/?q=Sosiani+Bridge,Eldoret" class="bg-yellow-500 text-black px-8 py-4 rounded-full hover:bg-yellow-600 carousel-btn">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+        </div>
+        <div class="flex justify-center mt-4">
+            <button onclick="prevSlide()" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-l-full carousel-btn">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="nextSlide()" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-r-full carousel-btn">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="hero-bouncing-marquee">
+            <div class="hero-bouncing-marquee-content">
+                Shop Quality Hardware!
+            </div>
+        </div>
+    </section>
+
+    <!-- Bouncing Marquee -->
+    <section class="bouncing-marquee">
+        <div class="bouncing-marquee-content">
+            🔨 Discover Quality Hardware at Marian Pipes and Fittings! 🔨
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-[#800000] mb-12">About Us</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-4">Our Story</h3>
+                    <p class="text-gray-700">Established in 2025, Marian Pipes and Fittings provides top-tier construction materials in Eldoret, specializing in pipes, fittings, bathroom essentials, electrical supplies, and more, empowering builders with quality and reliability.</p>
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-4 mt-6">Our Mission</h3>
+                    <p class="text-gray-700">To deliver high-quality hardware solutions with exceptional service and competitive pricing.</p>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3" alt="Hardware Store" class="w-full h-96 object-cover rounded-lg">
+                    <div class="relative -top-16 left-4 text-white">
+                        <p class="text-lg font-semibold">Located at Sosiani Bridge</p>
+                        <p>Next to Langas Stage, Eldoret</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-[#800000] mb-12">Our Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/iron steel.jpg" alt="Iron Sheets" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Iron Sheets</h3>
+                        <p class="text-gray-600 mb-4">Durable corrugated iron sheets for roofing, available in various gauges and colors. Image shows stacked metal sheets in a warehouse.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Iron%20Sheets" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/electt.jpeg" alt="Electrical Supplies" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Electrical Supplies</h3>
+                        <p class="text-gray-600 mb-4">Wires, switches, and sockets for installations. Image shows a display of electrical components in a store.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Electrical%20Supplies" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/tank.jpeg" alt="Water Tanks" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Water Tanks</h3>
+                        <p class="text-gray-600 mb-4">Plastic and steel tanks for storage, available in sizes from 500L to 10,000L. Image shows large water tanks in a storage yard.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Water%20Tanks" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/cement.jpg" alt="Cement" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Cement</h3>
+                        <p class="text-gray-600 mb-4">Premium cement for construction, ideal for strong foundations and structures. Image shows stacked cement bags in a warehouse.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Cement" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/PVC Pipes.jpg" alt="PVC Pipes" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">PVC Pipes</h3>
+                        <p class="text-gray-600 mb-4">Lightweight, corrosion-resistant PVC pipes for plumbing and drainage, available in diameters from 0.5" to 4". Image shows neatly stacked white PVC pipes in a store.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20PVC%20Pipes" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/Galvanized Steel Pipes.jpg" alt="Galvanized Steel Pipes" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Galvanized Steel Pipes</h3>
+                        <p class="text-gray-600 mb-4">Durable steel pipes with zinc coating for water supply and industrial use, sizes from 0.5" to 6". Image shows shiny metallic pipes arranged on a rack.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Galvanized%20Steel%20Pipes" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/PPR Pipes.jpg" alt="PPR Pipes" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">PPR Pipes</h3>
+                        <p class="text-gray-600 mb-4">Heat-resistant polypropylene pipes for hot and cold water systems, available in 20mm to 63mm diameters. Image shows green PPR pipes coiled in a warehouse.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20PPR%20Pipes" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/istockphoto-1307008540-612x612.jpg" alt="HDPE Pipes" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">HDPE Pipes</h3>
+                        <p class="text-gray-600 mb-4">Flexible high-density polyethylene pipes for water supply and irrigation, sizes from 16mm to 315mm. Image shows black HDPE pipes rolled in a storage area.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20HDPE%20Pipes" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/Bathroom Faucets.jpg" alt="Bathroom Faucets" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Bathroom Faucets</h3>
+                        <p class="text-gray-600 mb-4">Modern chrome and brass faucets for sinks and showers, with water-saving features. Image shows a shiny chrome faucet on display.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Bathroom%20Faucets" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            <a href="https://wa.me/+254718868895?text=Order%20Shower%20Systems" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/elect.jpeg" alt="Electrical Cables" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Electrical Cables</h3>
+                        <p class="text-gray-600 mb-4">Copper and aluminum cables for residential and industrial wiring, available in various sizes. Image shows coiled electrical cables on a shelf.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Electrical%20Cables" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/Light Switches.jpg" alt="Light Switches" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Light Switches</h3>
+                        <p class="text-gray-600 mb-4">Single, double, and dimmer switches in modern designs for home and office use. Image shows white light switches mounted on a wall.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Light%20Switches" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/power sockets.jpg" alt="Power Sockets" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Power Sockets</h3>
+                        <p class="text-gray-600 mb-4">Single and double power sockets with safety features for secure installations. Image shows a row of power sockets in a hardware store.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Power%20Sockets" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/circuit breaker.jpg" alt="Circuit Breakers" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Circuit Breakers</h3>
+                        <p class="text-gray-600 mb-4">High-quality circuit breakers for overload protection, available in single and three-phase models. Image shows a control panel with circuit breakers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Circuit%20Breakers" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/LED.jpg" alt="LED Bulbs" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">LED Bulbs</h3>
+                        <p class="text-gray-600 mb-4">Energy-efficient LED bulbs in 5W to 15W, warm and cool white options. Image shows a display of glowing LED bulbs in a store.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20LED%20Bulbs" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/istockphoto-1406873923-612x612.jpg" alt="Electrical Conduit Pipes" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Electrical Conduit Pipes</h3>
+                        <p class="text-gray-600 mb-4">Red and blue corrugated conduit pipes for protecting electrical wiring, sizes 16mm to 50mm. Image shows red corrugated pipes on a construction site.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Electrical%20Conduit%20Pipes" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/Extension Cords.jpg" alt="Extension Cords" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Extension Cords</h3>
+                        <p class="text-gray-600 mb-4">Multi-socket extension cords for flexible power access, available in 3m to 10m lengths. Image shows a coiled extension cord on display.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Extension%20Cords" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/istockphoto-1138052895-612x612.jpg" alt="Copper Pipes" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Copper Pipes</h3>
+                        <p class="text-gray-600 mb-4">High-quality copper pipes for plumbing and refrigeration, sizes from 0.25" to 2". Image shows shiny copper pipes stacked in a store.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Copper%20Pipes" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/istockphoto-1147787151-612x612.jpg" alt="GI Pipe Fittings" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">GI Pipe Fittings</h3>
+                        <p class="text-gray-600 mb-4">Galvanized iron fittings including couplings and reducers for secure pipe connections, sizes 0.5" to 2". Image shows various GI fittings on a shelf.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20GI%20Pipe%20Fittings" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/pipes.jpg" alt="PVC Pipe Fittings" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">PVC Pipe Fittings</h3>
+                        <p class="text-gray-600 mb-4">Durable PVC fittings including elbows, tees, and couplings for plumbing, sizes 0.5" to 4". Image shows white PVC fittings arranged in a store.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20PVC%20Pipe%20Fittings" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/Drainage (2).jpg" alt="Drainage Pipes" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Drainage Pipes</h3>
+                        <p class="text-gray-600 mb-4">Heavy-duty PVC drainage pipes for wastewater management, sizes 4" to 12". Image shows large-diameter drainage pipes in a warehouse.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Drainage%20Pipes" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?ixlib=rb-4.0.3" alt="Tools & Hardware" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 mb-2">Tools & Hardware</h3>
+                        <p class="text-gray-600 mb-4">Screws, bolts, and tools for construction, including hammers, drills, and wrenches. Image shows a variety of tools on a workbench.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600"></span>
+                            <a href="https://wa.me/+254718868895?text=Order%20Tools%20and%20Hardware" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>Order
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-[#800000] mb-12">Our Gallery</h2>
+        </div>
+        <div class="sliding-gallery" id="gallerySliding">
+            <div class="sliding-gallery-container" id="gallerySlidingContainer">
+                <div class="sliding-gallery-item">
+                    <img src="images/iron steel.jpg" alt="Iron Sheets" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Quality Iron Sheets</h3>
+                        <p>Durable iron sheets for all your roofing needs.</p>
+                    </div>
+                </div>
+                <div class="sliding-gallery-item">
+                    <img src="images/PVC Pipes.jpg" alt="PVC Pipes" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Versatile PVC Pipes</h3>
+                        <p>Lightweight and durable PVC pipes for various applications.</p>
+                    </div>
+                </div>
+                <div class="sliding-gallery-item">
+                    <img src="images/Galvanized Steel Pipes.jpg" alt="Galvanized Steel Pipes" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Strong Galvanized Pipes</h3>
+                        <p>Robust galvanized steel pipes for water supply.</p>
+                    </div>
+                </div>
+                <div class="sliding-gallery-item">
+                    <img src="images/LED.jpg" alt="LED Bulbs" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Bright LED Bulbs</h3>
+                        <p>Energy-efficient LED lighting solutions.</p>
+                    </div>
+                </div>
+                <div class="sliding-gallery-item">
+                    <img src="images/Bathroom Faucets.jpg" alt="Bathroom Faucets" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Elegant Bathroom Faucets</h3>
+                        <p>Stylish and functional faucets for your bathroom.</p>
+                    </div>
+                </div>
+                <div class="sliding-gallery-item">
+                    <img src="images/PPR Pipes.jpg" alt="PPR Pipes" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Reliable PPR Pipes</h3>
+                        <p>Heat-resistant PPR pipes for hot and cold water.</p>
+                    </div>
+                </div>
+                <div class="sliding-gallery-item">
+                    <img src="images/Drainage (2).jpg" alt="Drainage Pipes" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Efficient Drainage Pipes</h3>
+                        <p>Heavy-duty pipes for effective wastewater management.</p>
+                    </div>
+                </div>
+                <div class="sliding-gallery-item">
+                    <img src="images/Lat Drainages.jpg" alt="Drainage Pipes" class="w-full h-full object-cover">
+                    <div class="sliding-gallery-overlay">
+                        <h3 class="text-2xl font-bold mb-2">Drainage Pipes</h3>
+                        <p>Large-diameter pipes for wastewater management.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="sliding-gallery-controls sliding-prev" onclick="prevGallerySlide()">❮</button>
+            <button class="sliding-gallery-controls sliding-next" onclick="nextGallerySlide()">❯</button>
+            <div class="sliding-indicators" id="gallerySlidingIndicators"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Marian Pipes and Fittings</h3>
+                    <p>Quality hardware solutions since 2025.</p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Contact Us</h3>
+                    <p><i class="fa-solid fa-map-marker-alt mr-2"></i> Sosiani Bridge, Next to Langas Stage, Eldoret</p>
+                    <p><i class="fa-solid fa-phone mr-2"></i> <a href="tel:+254718868895">+254 718 868895</a></p>
+                    <p><i class="fa-brands fa-whatsapp mr-2"></i> <a href="https://wa.me/+254718868895">WhatsApp Us</a></p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Our Location</h3>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7973735701767!2d35.269789614753674!3d0.5142812996391917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1781018f8f8f8f8f%3A0x8f8f8f8f8f8f8f8f!2sSosiani%20Bridge%2C%20Eldoret!5e0!3m2!1sen!2ske!4v1631234567890" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <p>© 2025 Marian Pipes and Fittings. Powered by KoraraSoft.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Ensure DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            function toggleMenu() {
+                console.log('Toggling menu');
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            }
+            document.querySelector('button[onclick="toggleMenu()"]').addEventListener('click', toggleMenu);
+
+            // Hero Carousel
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.carousel-item');
+            const indicatorsContainer = document.getElementById('carouselIndicators');
+
+            function updateIndicators() {
+                indicatorsContainer.innerHTML = '';
+                slides.forEach((_, i) => {
+                    const indicator = document.createElement('div');
+                    indicator.classList.add('carousel-indicator');
+                    if (i === currentSlide) indicator.classList.add('active');
+                    indicator.onclick = () => goToSlide(i);
+                    indicatorsContainer.appendChild(indicator);
+                });
+            }
+
+            function showSlide(index) {
+                console.log('Showing slide:', index);
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                currentSlide = index;
+                updateIndicators();
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            function goToSlide(index) {
+                showSlide(index);
+            }
+
+            updateIndicators();
+            setInterval(nextSlide, 5000);
+
+            // Gallery Slider
+            let gallerySlideIndex = 0;
+            const gallerySlidingContainer = document.getElementById('gallerySlidingContainer');
+            const gallerySlidingItems = document.querySelectorAll('#gallerySliding .sliding-gallery-item');
+            const gallerySlidingIndicators = document.getElementById('gallerySlidingIndicators');
+
+            function updateGallerySlidingIndicators() {
+                gallerySlidingIndicators.innerHTML = '';
+                gallerySlidingItems.forEach((_, i) => {
+                    const indicator = document.createElement('div');
+                    indicator.classList.add('sliding-indicator');
+                    if (i === gallerySlideIndex) indicator.classList.add('active');
+                    indicator.onclick = () => goToGallerySlide(i);
+                    gallerySlidingIndicators.appendChild(indicator);
+                });
+            }
+
+            function showGallerySlide(index) {
+                console.log('Gallery slide:', index);
+                gallerySlideIndex = (index + gallerySlidingItems.length) % gallerySlidingItems.length;
+                gallerySlidingContainer.style.transform = `translateX(-${gallerySlideIndex * 100}%)`;
+                updateGallerySlidingIndicators();
+            }
+
+            function nextGallerySlide() {
+                showGallerySlide(gallerySlideIndex + 1);
+            }
+
+            function prevGallerySlide() {
+                showGallerySlide(gallerySlideIndex - 1);
+            }
+
+            function goToGallerySlide(index) {
+                showGallerySlide(index);
+            }
+
+            updateGallerySlidingIndicators();
+            setInterval(nextGallerySlide, 4000);
+        });
+    </script>
+</body>
+</html>
